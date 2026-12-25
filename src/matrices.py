@@ -2,8 +2,8 @@ import numpy as np
 from scipy.sparse import diags_array
 
 def check(n, alpha=None):
-    if n < 2:
-        raise ValueError("must N >= 2")
+    if n < 1:    ##!
+        raise ValueError("must N >= 1")    
     if alpha is not None and not alpha > 0:
         raise ValueError("must alpha > 0")
 

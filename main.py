@@ -6,7 +6,7 @@ from src.matrices import (build_dense_matrix, build_rhs, build_sparse_matrix, ch
 import matplotlib.pyplot as plt
 
 VARIANT = 4
-ALPHA = 0.60
+ALPHA = 0.6
 SIZES = [80, 160, 320, 1000, 5000, 20000]
 SMALL_N = SIZES[0]
 RESULTS = Path(__file__).parent / "results"
