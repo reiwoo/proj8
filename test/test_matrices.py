@@ -39,3 +39,9 @@ def test_dense_and_sparse_match(n):
 def test_invalid_parameters(builder, n, alpha):
     with pytest.raises(ValueError):
         builder(n, alpha)
+
+@pytest.mark.parametrize("n, expected", [(1, [[2.6]]),(2, [[2.6, -1.0], [-1.0, 2.6]]),])
+def test_small_matrices(n, expected):
+    for matrix in (build_dense_matrix(n, ALPHA), build_sparse_matrix(n, ALPHA).toarray()):
+        assert matrix.shape == (n, n)
+        assert_allclose(matrix, expected, rtol=1e-10, atol=1e-12)
